@@ -13,40 +13,30 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Sticky Sidebar Navigation -->
-    <aside class="sidebar" id="sidebarNav">
-      <div>
-        <div class="sidebar-brand">
-          <img src="/logo.png" alt="Primevest" style="width:100%; max-width:205px; height:auto; border-radius:8px; display:block;">
-        </div>
+  <!-- Sticky Top Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="/logo.png" alt="Primevest" style="height:44px; width:auto; border-radius:6px; display:block;">
+      </a>
 
-        <ul class="side-nav">
-          <li><a href="#hero" class="active"><i class="bi bi-house-door"></i> Home</a></li>
-          <li><a href="#about"><i class="bi bi-person-lines-fill"></i> About &amp; Principles</a></li>
-          <li><a href="#process"><i class="bi bi-diagram-3"></i> 4-Stage Process</a></li>
-          <li><a href="#categories"><i class="bi bi-pie-chart"></i> Scheme Categories</a></li>
-          <li><a href="calculator.html"><i class="bi bi-calculator"></i> SIP Calculator</a></li>
-          <li><a href="risk-profiling.html"><i class="bi bi-clipboard-check"></i> Risk Profile</a></li>
-          <li><a href="#faq"><i class="bi bi-question-circle"></i> Common Questions</a></li>
-          <li><a href="#regulatory"><i class="bi bi-shield-exclamation"></i> Risk &amp; Disclosures</a></li>
-          <li><a href="#contact"><i class="bi bi-envelope"></i> Contact Desk</a></li>
-        </ul>
-      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#categories">Schemes</a></li>
+        <li><a href="calculator.html">Calculator</a></li>
+        <li><a href="risk-profiling.html">Risk Profile</a></li>
+        <li><a href="#regulatory">Disclosures</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
-      <div class="side-cred">
-        <div style="font-weight:700; color:#FFFFFF; margin-bottom:4px;">ARN-71784 | EUIN-E090593</div>
-        <div>Pushpendra Kr Verma<br>+91 99115 52794<br>pkverma303@gmail.com</div>
-        <a href="client-agreement.html" class="side-cta">Investor Onboarding</a>
-      </div>
-    </aside>
+      <a href="client-agreement.html" class="nav-cta">Onboarding</a>
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </nav>
 
-    <div class="main-area">
-      <!-- Mobile Top Bar -->
-      <div class="mobile-bar">
-        <strong>Primevest · ARN-71784</strong>
-        <button class="menu-btn" id="menuToggle" aria-label="Toggle Sidebar"><i class="bi bi-list"></i></button>
-      </div>
+  <main>
 
       <!-- Editorial Split Hero with Live SIP Slider -->
       <section class="hero" id="hero">
@@ -353,8 +343,7 @@
           </div>
         </div>
       </footer>
-    </div>
-  </div>
+  </main>
 
   <script type="module" src="main.js"></script>
 </body>

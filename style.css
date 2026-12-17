@@ -1,19 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
 
 :root {
-  --bg: #FAF8F5;
+  --bg: #F6F8FB;
   --surface: #FFFFFF;
-  --surface-alt: #F2EFE9;
-  --primary: #0F3D3E;
-  --primary-hover: #0A2C2D;
-  --accent: #B4653A;
-  --accent-soft: rgba(180, 101, 58, 0.12);
-  --text: #1A2421;
-  --text-2: #43504C;
-  --text-3: #6B7873;
-  --border: #E4DFD7;
+  --surface-alt: #EDF1F7;
+  --primary: #0C2039;
+  --primary-hover: #143257;
+  --accent: #C69D46;
+  --accent-hover: #A88233;
+  --accent-soft: rgba(198, 157, 70, 0.14);
+  --text: #0C2039;
+  --text-2: #334155;
+  --text-3: #64748B;
+  --border: #E2E8F0;
   --radius: 12px;
-  --shadow: 0 6px 24px rgba(15, 61, 62, 0.06);
+  --shadow: 0 6px 24px rgba(12, 32, 57, 0.08);
   --sidebar-w: 260px;
 }
 
@@ -174,9 +175,10 @@ a {
 }
 
 .menu-btn {
+  display: none;
   background: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--primary);
   border-radius: 6px;
   padding: 5px 10px;
   font-size: 20px;
@@ -184,19 +186,19 @@ a {
 }
 
 .container {
-  max-width: 1040px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 32px;
 }
 
-/* Subpage top navbar (used on calculator.html etc.) */
+/* Top Navbar */
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: rgba(250, 248, 245, 0.96);
+  z-index: 120;
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--accent);
 }
 
 .nav-inner {
@@ -217,8 +219,9 @@ a {
 .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-2); }
 .nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 700; }
 .nav-cta {
-  background: var(--primary); color: #FFFFFF; padding: 9px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+  background: var(--accent); color: #0C2039; padding: 9px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; white-space: nowrap;
 }
+.nav-cta:hover { background: var(--accent-hover); color: #FFFFFF; }
 
 /* Editorial Hero */
 .hero {
@@ -407,12 +410,12 @@ a {
 }
 .reg-btn-link:hover { background: var(--primary); color: #FFFFFF; }
 
-footer { background: var(--primary); color: #DCE7E4; padding: 40px 0 24px; font-size: 13.5px; }
+footer { background: var(--primary); color: #CBD5E1; border-top: 3px solid var(--accent); padding: 40px 0 24px; font-size: 13.5px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; margin-bottom: 24px; }
-.footer-title { color: #FFFFFF; font-weight: 700; margin-bottom: 10px; }
+.footer-title { color: var(--accent); font-weight: 700; margin-bottom: 10px; }
 .footer-links { list-style: none; display: grid; gap: 7px; }
 .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
-.footer-bottom { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #B4C8C3; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #94A3B8; }
 
 .page-hero { padding: 48px 0 34px; background: var(--surface); border-bottom: 1px solid var(--border); }
 .data-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 14px; }
@@ -420,9 +423,21 @@ footer { background: var(--primary); color: #DCE7E4; padding: 40px 0 24px; font-
 .data-table th { background: var(--surface-alt); color: var(--primary); font-weight: 700; }
 
 @media (max-width: 1024px) {
-  .sidebar { transform: translateX(-100%); transition: transform 0.25s ease; }
-  .sidebar.open { transform: translateX(0); }
-  .main-area { margin-left: 0; }
-  .mobile-bar { display: flex; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    padding: 18px 24px;
+    border-bottom: 2px solid var(--accent);
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .menu-btn { display: block; }
   .hero-editorial, .editorial-row, .stepper, .tab-panel.active, .two-col, .footer-grid { grid-template-columns: 1fr; }
 }
