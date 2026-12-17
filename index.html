@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Primevest | AMFI Registered Mutual Fund Distributor</title>
+  <meta name="description" content="Primevest — Understanding people before numbers. AMFI Registered Mutual Fund Distributor (ARN-71784) facilitating Regular Plan execution, SIPs, and folio care.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sticky Sidebar Navigation -->
+    <aside class="sidebar" id="sidebarNav">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-mark">PV</div>
+          <div>
+            <div class="brand-name">Primevest</div>
+            <div class="brand-sub">Financial Services</div>
+          </div>
+        </div>
+
+        <ul class="side-nav">
+          <li><a href="#hero" class="active"><i class="bi bi-house-door"></i> Home</a></li>
+          <li><a href="#about"><i class="bi bi-person-lines-fill"></i> About &amp; Principles</a></li>
+          <li><a href="#process"><i class="bi bi-diagram-3"></i> 4-Stage Process</a></li>
+          <li><a href="#categories"><i class="bi bi-pie-chart"></i> Scheme Categories</a></li>
+          <li><a href="calculator.html"><i class="bi bi-calculator"></i> SIP Calculator</a></li>
+          <li><a href="risk-profiling.html"><i class="bi bi-clipboard-check"></i> Risk Profile</a></li>
+          <li><a href="#faq"><i class="bi bi-question-circle"></i> Common Questions</a></li>
+          <li><a href="#regulatory"><i class="bi bi-shield-exclamation"></i> Risk &amp; Disclosures</a></li>
+          <li><a href="#contact"><i class="bi bi-envelope"></i> Contact Desk</a></li>
+        </ul>
+      </div>
+
+      <div class="side-cred">
+        <div style="font-weight:700; color:#FFFFFF; margin-bottom:4px;">ARN-71784 | EUIN-E090593</div>
+        <div>Pushpendra Kr Verma<br>+91 99115 52794<br>pkverma303@gmail.com</div>
+        <a href="client-agreement.html" class="side-cta">Investor Onboarding</a>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <!-- Mobile Top Bar -->
+      <div class="mobile-bar">
+        <strong>Primevest · ARN-71784</strong>
+        <button class="menu-btn" id="menuToggle" aria-label="Toggle Sidebar"><i class="bi bi-list"></i></button>
+      </div>
+
+      <!-- Editorial Split Hero with Live SIP Slider -->
+      <section class="hero" id="hero">
+        <div class="container hero-editorial">
+          <div>
+            <div class="eyebrow"><i class="bi bi-bank2"></i> AMFI Registered Mutual Fund Distributor</div>
+            <h1>Understanding People Before Numbers</h1>
+            <p class="pull-quote">
+              At <strong>Primevest</strong>, your best interest comes first. Led by <strong>Pushpendra Kr Verma</strong> (ARN-71784), we simplify Regular Plan execution, systematic SIPs, and long-term folio care around your family's milestones.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn-primary"><i class="bi bi-calendar-check"></i> Request Onboarding</a>
+              <a href="risk-profiling.html" class="btn-outline"><i class="bi bi-clipboard-check"></i> Risk Profile Check</a>
+            </div>
+          </div>
+
+          <div class="sip-widget">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--accent); letter-spacing:0.8px; margin-bottom:6px;">
+              Interactive SIP Illustration (12% p.a. Illustrative)
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:600;">
+              <span>Monthly SIP</span><span id="heroSipAmtVal">₹10,000/mo</span>
+            </div>
+            <input type="range" id="heroSipAmt" min="2000" max="100000" step="1000" value="10000">
+            <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:600;">
+              <span>Horizon</span><span id="heroSipYrsVal">10 yrs</span>
+            </div>
+            <input type="range" id="heroSipYrs" min="3" max="30" step="1" value="10">
+            <div class="sip-readout">
+              <span style="color:var(--text-3);">Illustrative Corpus</span>
+              <strong id="heroSipEst" style="font-size:19px; color:var(--primary);">₹23,23,391</strong>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-3); margin-top:8px;">
+              Mathematical illustration only; Mutual Fund Schemes do not assure or guarantee any returns.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial 2-Column About -->
+      <section class="section" id="about">
+        <div class="container editorial-row">
+          <div>
+            <div class="eyebrow">Who We Are</div>
+            <h2>Clear Documentation, Calm Execution &amp; Folio Care</h2>
+          </div>
+          <div>
+            <p style="color:var(--text-2); margin-bottom:16px;">
+              We work with salaried professionals, families, and retirees across India to keep mutual fund investing structured, paperless, and easy to track.
+            </p>
+            <ul class="cat-list">
+              <li><i class="bi bi-check2-circle"></i><span><strong>Regular Plans Only:</strong> Trailing commissions, Exit Loads, and TER are disclosed upfront before every transaction.</span></li>
+              <li><i class="bi bi-check2-circle"></i><span><strong>Goal-Aligned SIPs &amp; STPs:</strong> Systematic setup mapped to your liquidity needs and investment horizon.</span></li>
+              <li><i class="bi bi-check2-circle"></i><span><strong>Dedicated Folio Servicing:</strong> CKYC updates, nominee additions, bank mandates, and annual capital-gains reports.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connected Horizontal Stepper -->
+      <section class="section section-alt" id="process">
+        <div class="container">
+          <div class="eyebrow">Facilitation Framework</div>
+          <h2 style="font-size:clamp(26px, 2.8vw, 34px);">Four-Stage Investor Onboarding</h2>
+          <div class="stepper">
+            <div class="step-node">
+              <span class="step-badge">STAGE 01</span>
+              <h3>KYC &amp; Mandate Setup</h3>
+              <p>Digital CKYC verification, FATCA declaration, and e-NACH bank mandate registration.</p>
+            </div>
+            <div class="step-node">
+              <span class="step-badge">STAGE 02</span>
+              <h3>Risk &amp; Horizon Check</h3>
+              <p>Risk-profile questionnaire to map liquidity requirements and volatility comfort.</p>
+            </div>
+            <div class="step-node">
+              <span class="step-badge">STAGE 03</span>
+              <h3>Regular Plan Execution</h3>
+              <p>Order execution across Equity, Debt, Hybrid, and ELSS via NSE/BSE/RTA platforms.</p>
+            </div>
+            <div class="step-node">
+              <span class="step-badge">STAGE 04</span>
+              <h3>Ongoing Folio Care</h3>
+              <p>Consolidated CAS tracking, nominee updates, and SIP/STP/SWP modifications.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabbed Scheme Categories -->
+      <section class="section" id="categories">
+        <div class="container">
+          <div class="eyebrow">Mutual Fund Categories</div>
+          <h2 style="font-size:clamp(26px, 2.8vw, 34px); margin-bottom:20px;">Explore SEBI-Categorized Mutual Fund Segments</h2>
+
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-tab="tab-equity">Equity Schemes</button>
+            <button class="tab-btn" data-tab="tab-hybrid">Hybrid &amp; Allocation</button>
+            <button class="tab-btn" data-tab="tab-debt">Debt &amp; Liquid</button>
+            <button class="tab-btn" data-tab="tab-elss">ELSS (Tax-Saving)</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-equity">
+            <div>
+              <h3>Equity Mutual Fund Categories</h3>
+              <p style="color:var(--text-2); margin:10px 0 16px;">For long-term capital appreciation over 5+ year horizons, investing predominantly in equity instruments.</p>
+              <ul class="cat-list">
+                <li><i class="bi bi-check2-circle"></i><span><strong>Large Cap &amp; Index Funds:</strong> Exposure to top 100 companies by market capitalization.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>Flexi Cap &amp; Multi Cap:</strong> Allocation across large, mid, and small capitalization segments.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>Mid &amp; Small Cap:</strong> Higher-volatility growth segments suited for extended holding periods.</span></li>
+              </ul>
+            </div>
+            <div class="card" style="box-shadow:none; background:var(--bg);">
+              <h4 style="margin-bottom:8px; color:var(--primary);">Systematic Facilitation</h4>
+              <p style="font-size:14px; color:var(--text-2); margin-bottom:14px;">Facilitate monthly SIPs, top-up SIPs, and STPs from liquid to equity schemes.</p>
+              <a href="calculator.html" class="btn-outline" style="font-size:13px; padding:8px 14px;">Open Full SIP Calculator</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-hybrid">
+            <div>
+              <h3>Hybrid Mutual Fund Categories</h3>
+              <p style="color:var(--text-2); margin:10px 0 16px;">Combines equity and debt within a single scheme to moderate volatility across market cycles.</p>
+              <ul class="cat-list">
+                <li><i class="bi bi-check2-circle"></i><span><strong>Balanced Advantage (BAF):</strong> Dynamic equity-debt allocation based on market valuations.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>Aggressive &amp; Conservative Hybrid:</strong> Fixed band allocation tailored to different risk tolerances.</span></li>
+              </ul>
+            </div>
+            <div class="card" style="box-shadow:none; background:var(--bg);">
+              <h4 style="margin-bottom:8px; color:var(--primary);">Check Risk Alignment</h4>
+              <p style="font-size:14px; color:var(--text-2); margin-bottom:14px;">Complete our self-evaluation questionnaire to understand your indicative category.</p>
+              <a href="risk-profiling.html" class="btn-outline" style="font-size:13px; padding:8px 14px;">Open Risk Questionnaire</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-debt">
+            <div>
+              <h3>Debt &amp; Liquid Mutual Fund Categories</h3>
+              <p style="color:var(--text-2); margin:10px 0 16px;">Fixed-income schemes for short-to-medium term liquidity, emergency reserves, and SWP cash flows.</p>
+              <ul class="cat-list">
+                <li><i class="bi bi-check2-circle"></i><span><strong>Liquid &amp; Overnight Funds:</strong> High-liquidity parking for short-term surpluses.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>Short Duration &amp; Corporate Bond:</strong> Medium-term fixed-income exposure.</span></li>
+              </ul>
+            </div>
+            <div class="card" style="box-shadow:none; background:var(--bg);">
+              <h4 style="margin-bottom:8px; color:var(--primary);">Exit Load &amp; TER Check</h4>
+              <p style="font-size:14px; color:var(--text-2); margin-bottom:14px;">Review Exit Loads, Macaulay Duration, and TER in official Scheme Information Documents.</p>
+              <a href="sid.html" class="btn-outline" style="font-size:13px; padding:8px 14px;">View SID / SAI Links</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-elss">
+            <div>
+              <h3>ELSS (Equity Linked Savings Schemes)</h3>
+              <p style="color:var(--text-2); margin:10px 0 16px;">Diversified equity schemes with a statutory 3-year lock-in period under Section 80C (old tax regime).</p>
+              <ul class="cat-list">
+                <li><i class="bi bi-check2-circle"></i><span><strong>3-Year Lock-In:</strong> Shortest statutory lock-in among Section 80C instruments.</span></li>
+                <li><i class="bi bi-check2-circle"></i><span><strong>SIP or Lumpsum:</strong> Each SIP installment has an independent 3-year lock-in period.</span></li>
+              </ul>
+            </div>
+            <div class="card" style="box-shadow:none; background:var(--bg);">
+              <h4 style="margin-bottom:8px; color:var(--primary);">Tax Documentation</h4>
+              <p style="font-size:14px; color:var(--text-2); margin-bottom:14px;">Consolidated ELSS statements and annual capital-gains reports for your tax records.</p>
+              <a href="#contact" class="btn-outline" style="font-size:13px; padding:8px 14px;">Contact Desk</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-alt" id="faq">
+        <div class="container editorial-row">
+          <div>
+            <div class="eyebrow">Investor Awareness</div>
+            <h2>Common Questions</h2>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q" type="button">How do Regular Plans differ from Direct Plans? <i class="bi bi-chevron-down"></i></button>
+              <div class="faq-a">Regular Plans are executed through an AMFI Registered Mutual Fund Distributor (Pushpendra Kr Verma, ARN-71784) who earns a trailing commission from the AMC and provides onboarding and folio servicing. Direct Plans are purchased directly from the AMC without distributor intermediation and carry a lower expense ratio.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Is there any separate onboarding or service fee? <i class="bi bi-chevron-down"></i></button>
+              <div class="faq-a">No. Primevest does not charge any separate fee to investors; remuneration is received solely via trailing commissions paid by respective Asset Management Companies.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button">Are mutual fund returns guaranteed? <i class="bi bi-chevron-down"></i></button>
+              <div class="faq-a">No. Mutual Fund investments are subject to market risks, and schemes do not assure or guarantee any returns. Investors are encouraged to read all scheme related documents carefully.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="container two-col">
+          <div>
+            <div class="eyebrow">Leadership &amp; Contact</div>
+            <h2 style="font-size:32px; margin-bottom:12px;">Primevest</h2>
+            <p style="color:var(--text-2); margin-bottom:20px;">
+              Understanding people before numbers—serving individuals, families, and professionals with transparent Regular Plan mutual fund distribution and dedicated folio care.
+            </p>
+            <div class="card" style="box-shadow:none;">
+              <div class="metric-row"><span class="metric-label">Principal Distributor</span><span class="metric-val">Pushpendra Kr Verma</span></div>
+              <div class="metric-row"><span class="metric-label">AMFI Registration</span><span class="metric-val">ARN-71784 | EUIN-E090593</span></div>
+              <div class="metric-row"><span class="metric-label">Phone / WhatsApp</span><span class="metric-val">+91 99115 52794</span></div>
+              <div class="metric-row"><span class="metric-label">Email</span><span class="metric-val">pkverma303@gmail.com</span></div>
+              <div class="metric-row" style="gap:16px;"><span class="metric-label">Address</span><span class="metric-val" style="text-align:right; font-size:13px;">2201 Tower A7, 22nd Floor, Habitech Panchtatva, Techzone 4, Greater Noida West, 64, Uttar Pradesh, PIN: 201318, India</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:16px;">Request Distribution Assistance</h3>
+            <form id="contactForm">
+              <div class="form-group"><label for="cName">Full Name</label><input type="text" id="cName" required placeholder="Enter your full name"></div>
+              <div class="form-group"><label for="cPhone">Mobile Number</label><input type="tel" id="cPhone" required placeholder="+91 98XXXXXXXX"></div>
+              <div class="form-group"><label for="cEmail">Email Address</label><input type="email" id="cEmail" required placeholder="you@example.com"></div>
+              <div class="form-group">
+                <label for="cService">Facilitation Requirement</label>
+                <select id="cService">
+                  <option>New SIP / Lumpsum Onboarding</option>
+                  <option>KYC Verification &amp; Folio Consolidation</option>
+                  <option>Existing Folio Servicing / Nomination</option>
+                  <option>Commission &amp; Scheme Document Query</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Submit Inquiry</button>
+              <p id="formStatus" style="margin-top:12px; font-size:13.5px; font-weight:600;"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANDATORY STATUTORY RISK BOX -->
+      <section id="regulatory">
+        <div class="container">
+          <div class="reg-box">
+            <div class="reg-header">
+              <i class="bi bi-shield-exclamation"></i>
+              <div>
+                <h3>Regulatory Disclosures &amp; Risk Factors</h3>
+                <div class="reg-meta">ARN-71784 &nbsp;|&nbsp; EUIN-E090593 &nbsp;|&nbsp; AMFI Registered Mutual Fund Distributor</div>
+              </div>
+            </div>
+            <div class="reg-body">
+              <p>
+                <strong>Statutory Risk Factors</strong> – Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Mutual Fund Schemes do not assure or guarantee any returns. Past performance of any Mutual Fund Scheme may or may not be sustained in future. There is no guarantee that the objective of any Mutual Fund Scheme shall be achieved. All existing and prospective investors are encouraged to check and evaluate the Exit Loads and Total Expense Ratio (TER) applicable at the time of making the investment before finalizing any Mutual Fund transaction.
+              </p>
+              <p>
+                <strong>Commission &amp; Intermediary Disclosure</strong> – Primevest (Pushpendra Kr Verma) acts solely in the capacity of an AMFI Registered Mutual Fund Distributor (ARN-71784). We deal exclusively in Regular Plans of Mutual Fund Schemes and earn trailing commissions from Asset Management Companies (AMCs). Details of commission structure are disclosed to investors at the time of investment and on our Commission Disclosures page. The option of a Direct Plan for every Mutual Fund Scheme is available to investors, offering a lower expense ratio without distributor intermediation. We do not earn any commission on Direct Plans and hence do not deal in Direct Plans.
+              </p>
+              <div class="grievance-strip">
+                <strong>Investor Grievance Redressal Officer:</strong> Pushpendra Kr Verma &nbsp;|&nbsp; <strong>Mobile:</strong> +91 99115 52794 &nbsp;|&nbsp; <strong>Email:</strong> pkverma303@gmail.com
+              </div>
+            </div>
+            <div class="reg-links-bar">
+              <span style="font-size:13px; font-weight:700; color:var(--primary); margin-right:6px;">Mandatory Regulatory Links:</span>
+              <a href="https://www.sebi.gov.in/filings/mutual-funds.html" target="_blank" rel="noopener noreferrer" class="reg-btn-link"><i class="bi bi-file-earmark-text"></i> SID / SAI / KIM (SEBI)</a>
+              <a href="commission-disclosures.html" class="reg-btn-link"><i class="bi bi-table"></i> Commission Disclosures</a>
+              <a href="grievance.html" class="reg-btn-link"><i class="bi bi-shield-check"></i> Grievance Escalation</a>
+              <a href="disclaimer.html" class="reg-btn-link"><i class="bi bi-journal-text"></i> Disclaimer &amp; Terms</a>
+              <a href="privacy-policy.html" class="reg-btn-link"><i class="bi bi-lock"></i> Privacy Policy (DPDP)</a>
+              <a href="client-agreement.html" class="reg-btn-link"><i class="bi bi-file-earmark-ruled"></i> Client Agreement</a>
+              <a href="sid.html" class="reg-btn-link"><i class="bi bi-journal-bookmark"></i> AMC &amp; AMFI Code</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <div class="footer-title" style="font-size:17px;">Primevest</div>
+              <p style="line-height:1.7; max-width:340px; margin-bottom:10px;">
+                Understanding people before numbers. AMFI Registered Mutual Fund Distributor (ARN-71784) facilitating Regular Plan execution and folio care.
+              </p>
+              <p style="line-height:1.6; max-width:340px; font-size:12.5px; color:#B4C8C3;">
+                2201 Tower A7, 22nd Floor, Habitech Panchtatva, Techzone 4, Greater Noida West, 64, Uttar Pradesh, PIN: 201318, India
+              </p>
+            </div>
+            <div>
+              <div class="footer-title">Investor Tools</div>
+              <ul class="footer-links">
+                <li><a href="calculator.html">SIP Calculator</a></li>
+                <li><a href="risk-profiling.html">Risk Profile Questionnaire</a></li>
+                <li><a href="sid.html">SID / SAI / KIM Links</a></li>
+                <li><a href="client-agreement.html">Client Agreement</a></li>
+              </ul>
+            </div>
+            <div>
+              <div class="footer-title">Compliance</div>
+              <ul class="footer-links">
+                <li><a href="commission-disclosures.html">Commission Disclosures</a></li>
+                <li><a href="grievance.html">Grievance Redressal</a></li>
+                <li><a href="disclaimer.html">Disclaimer &amp; Terms</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© 2026 Primevest. All Rights Reserved.</span>
+            <span>Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

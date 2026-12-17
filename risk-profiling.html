@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk Profile Questionnaire | Primevest</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">PV</div>
+        <div><div class="brand-name">Primevest</div><div class="brand-sub">Mutual Fund Distributor</div></div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="calculator.html">SIP Calculator</a></li>
+        <li><a href="risk-profiling.html" class="active">Risk Profile</a></li>
+        <li><a href="commission-disclosures.html">Disclosures</a></li>
+        <li><a href="grievance.html">Grievance</a></li>
+      </ul>
+      <a href="index.html#contact" class="nav-cta">Contact Desk</a>
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Investor Self-Evaluation</div>
+      <h1>Risk Tolerance &amp; Horizon Questionnaire</h1>
+      <p style="color:var(--text-2); max-width:680px;">Assess your investment horizon, liquidity needs, and comfort with market fluctuations to understand broad mutual fund categories.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:760px;">
+      <form id="riskProfileForm" class="card">
+        <div class="form-group">
+          <label>1. Intended Investment Horizon</label>
+          <select>
+            <option value="1">Less than 1 year</option>
+            <option value="2">1 to 3 years</option>
+            <option value="3">3 to 5 years</option>
+            <option value="5">More than 5 years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>2. Primary Objective for This Allocation</label>
+          <select>
+            <option value="1">Capital stability and high liquidity</option>
+            <option value="3">Balanced growth with moderate fluctuations</option>
+            <option value="5">Long-term wealth accumulation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>3. Response to a 15% Temporary Market Decline</label>
+          <select>
+            <option value="1">Prefer to exit immediately to limit further decline</option>
+            <option value="3">Hold existing units and wait for recovery</option>
+            <option value="5">Continue SIPs and view volatility as part of long-term cycles</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Evaluate Indicative Category</button>
+        <div id="riskResult" style="display:none; margin-top:20px; padding:16px; background:var(--surface-alt); border:1px solid var(--border); border-radius:8px;"></div>
+      </form>
+    </div>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
