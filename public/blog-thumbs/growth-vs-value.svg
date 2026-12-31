@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#143257"/>
+      <stop offset="100%" stop-color="#0C2039"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <rect x="490" y="95" width="230" height="260" rx="18" fill="#FFFFFF" opacity="0.06" stroke="#C69D46" stroke-opacity="0.35"/>
+  <rect x="525" y="235" width="38" height="85" rx="6" fill="#C69D46" opacity="0.65"/>
+  <rect x="585" y="185" width="38" height="135" rx="6" fill="#C69D46" opacity="0.85"/>
+  <rect x="645" y="135" width="38" height="185" rx="6" fill="#FFFFFF" opacity="0.9"/>
+  <text x="64" y="102" fill="#C69D46" font-family="Georgia, serif" font-size="20" font-weight="700" letter-spacing="2">EQUITY STRATEGY</text>
+  <text x="64" y="160" fill="#FFFFFF" font-family="Georgia, serif" font-size="38" font-weight="700">Growth vs. Value</text>
+  <text x="64" y="208" fill="#FFFFFF" font-family="Georgia, serif" font-size="38" font-weight="700">Investing Frameworks</text>
+  <text x="64" y="370" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="18">Balancing Market Cycles Across Large, Flexi &amp; Mid Caps</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#EDF1F7"/>
+  <rect x="44" y="44" width="712" height="362" rx="20" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="44" y="44" width="12" height="362" rx="6" fill="#0C2039"/>
+  <circle cx="620" cy="225" r="95" fill="none" stroke="#E2E8F0" stroke-width="28"/>
+  <circle cx="620" cy="225" r="95" fill="none" stroke="#0C2039" stroke-width="28" stroke-dasharray="360 600"/>
+  <circle cx="620" cy="225" r="95" fill="none" stroke="#C69D46" stroke-width="28" stroke-dasharray="180 600" stroke-dashoffset="-360"/>
+  <text x="94" y="116" fill="#C69D46" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">PORTFOLIO ARCHITECTURE</text>
+  <text x="94" y="176" fill="#0C2039" font-family="Georgia, serif" font-size="38" font-weight="700">Asset Allocation</text>
+  <text x="94" y="224" fill="#0C2039" font-family="Georgia, serif" font-size="38" font-weight="700">&amp; Risk Alignment</text>
+  <text x="94" y="340" fill="#334155" font-family="Arial, sans-serif" font-size="18">Structuring Equity, Hybrid &amp; Debt Horizons</text>
+</svg>

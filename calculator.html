@@ -3,62 +3,377 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SIP Calculator | Primevest</title>
+  <title>Tools &amp; Financial Calculators | Primevest</title>
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="/logo.png" alt="Primevest" style="height:44px; width:auto; border-radius:6px; display:block;">
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="calculator.html" class="active">SIP Calculator</a></li>
-        <li><a href="risk-profiling.html">Risk Profile</a></li>
-        <li><a href="commission-disclosures.html">Disclosures</a></li>
-        <li><a href="grievance.html">Grievance</a></li>
-      </ul>
-      <a href="index.html#contact" class="nav-cta">Contact Desk</a>
-      <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="bi bi-list"></i></button>
-    </div>
-  </nav>
+  <div id="site-navbar"></div>
 
   <section class="page-hero">
     <div class="container">
-      <div class="eyebrow">Mathematical Illustration Tool</div>
-      <h1>Systematic Investment Plan (SIP) Calculator</h1>
-      <p style="color:var(--text-2); max-width:680px;">Estimate illustrative compounding over your selected investment horizon. Figures shown are purely mathematical projections and do not assure future returns.</p>
+      <div class="eyebrow" id="calcPageGroup">MF Calculators</div>
+      <h1 id="calcPageTitle">SIP Calculator</h1>
+      <p id="calcPageSub" style="color:var(--text-2); max-width:720px;">
+        Estimate Systematic Investment Plan compounding with optional annual Step-Up.
+      </p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container two-col">
-      <form id="sipCalcForm" class="card">
-        <div class="form-group">
-          <label for="sipAmount">Monthly SIP Amount (₹)</label>
-          <input type="number" id="sipAmount" value="10000" min="500" step="500">
-        </div>
-        <div class="form-group">
-          <label for="sipYears">Investment Horizon (Years)</label>
-          <input type="number" id="sipYears" value="10" min="1" max="40">
-        </div>
-        <div class="form-group">
-          <label for="sipRate">Illustrative Annual Rate (% p.a.)</label>
-          <input type="number" id="sipRate" value="12" min="1" max="30" step="0.5">
-        </div>
-      </form>
+    <div class="container">
+      <!-- Unified Tool Switcher -->
+      <div class="tabs-bar" style="margin-bottom:28px;">
+        <button type="button" class="tab-btn active" data-tool-btn="sip">SIP</button>
+        <button type="button" class="tab-btn" data-tool-btn="lumpsum">Lumpsum</button>
+        <button type="button" class="tab-btn" data-tool-btn="stp">STP</button>
+        <button type="button" class="tab-btn" data-tool-btn="swp">SWP</button>
+        <button type="button" class="tab-btn" data-tool-btn="child-education">Child Education</button>
+        <button type="button" class="tab-btn" data-tool-btn="retirement">Retirement</button>
+        <button type="button" class="tab-btn" data-tool-btn="other-goal">Other Goal</button>
+        <button type="button" class="tab-btn" data-tool-btn="home-loan">Home Loan</button>
+        <button type="button" class="tab-btn" data-tool-btn="car-loan">Car Loan</button>
+        <button type="button" class="tab-btn" data-tool-btn="tax">Tax Calculator</button>
+      </div>
 
-      <div class="card" style="background:var(--surface-alt);">
-        <h3 style="margin-bottom:16px;">Illustrative Projection</h3>
-        <div class="metric-row"><span class="metric-label">Total Amount Invested</span><span class="metric-val" id="resInvested">₹0</span></div>
-        <div class="metric-row"><span class="metric-label">Illustrative Estimated Gains</span><span class="metric-val" id="resGains">₹0</span></div>
-        <div class="metric-row"><span class="metric-label">Illustrative Future Value</span><span class="metric-val" id="resTotal" style="font-size:20px;">₹0</span></div>
-        <p style="margin-top:18px; font-size:12.5px; color:var(--text-3);">
-          Disclaimer: Mutual Fund investments are subject to market risks. This calculator is for educational illustration only and does not guarantee returns.
-        </p>
+      <!-- 1. SIP -->
+      <div data-tool-panel="sip" class="two-col">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="sipAmtNum">Monthly SIP Amount (₹)</label><input type="number" id="sipAmtNum" class="input-compact" value="10000" min="500" max="500000" step="500"></div>
+            <input type="range" id="sipAmtRange" class="calc-range" value="10000" min="500" max="200000" step="500">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="sipYrsNum">Investment Horizon (Years)</label><input type="number" id="sipYrsNum" class="input-compact" value="10" min="1" max="40"></div>
+            <input type="range" id="sipYrsRange" class="calc-range" value="10" min="1" max="40">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="sipRateNum">Illustrative Return (% p.a.)</label><input type="number" id="sipRateNum" class="input-compact" value="12" min="1" max="30" step="0.5"></div>
+            <input type="range" id="sipRateRange" class="calc-range" value="12" min="1" max="30" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="sipStepNum">Annual Step-Up (%)</label><input type="number" id="sipStepNum" class="input-compact" value="0" min="0" max="25" step="1"></div>
+            <input type="range" id="sipStepRange" class="calc-range" value="0" min="0" max="25" step="1">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Illustrative SIP Projection</h3>
+          <div class="split-bar"><div class="split-bar-primary" id="sipBarPrimary"></div><div class="split-bar-gold" id="sipBarGold"></div></div>
+          <div class="split-legend"><span><span class="legend-dot" style="background:var(--primary);"></span>Invested</span><span><span class="legend-dot" style="background:var(--accent);"></span>Estimated Gains</span></div>
+          <div class="metric-row"><span class="metric-label">Total Amount Invested</span><span class="metric-val" id="sipOutInvested">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Illustrative Gains</span><span class="metric-val" id="sipOutGains">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Illustrative Corpus</span><span class="metric-val" id="sipOutTotal" style="font-size:21px;">₹0</span></div>
+          <p style="margin-top:16px; font-size:12.5px; color:var(--text-3);">Mathematical illustration only; mutual funds do not assure or guarantee returns.</p>
+        </div>
+      </div>
+
+      <!-- 2. Lumpsum -->
+      <div data-tool-panel="lumpsum" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="lumpAmtNum">One-Time Investment (₹)</label><input type="number" id="lumpAmtNum" class="input-compact" value="250000" min="5000" step="5000"></div>
+            <input type="range" id="lumpAmtRange" class="calc-range" value="250000" min="5000" max="10000000" step="10000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="lumpYrsNum">Horizon (Years)</label><input type="number" id="lumpYrsNum" class="input-compact" value="10" min="1" max="40"></div>
+            <input type="range" id="lumpYrsRange" class="calc-range" value="10" min="1" max="40">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="lumpRateNum">Illustrative Return (% p.a.)</label><input type="number" id="lumpRateNum" class="input-compact" value="12" min="1" max="30" step="0.5"></div>
+            <input type="range" id="lumpRateRange" class="calc-range" value="12" min="1" max="30" step="0.5">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Lumpsum Growth Projection</h3>
+          <div class="split-bar"><div class="split-bar-primary" id="lumpBarPrimary"></div><div class="split-bar-gold" id="lumpBarGold"></div></div>
+          <div class="split-legend"><span><span class="legend-dot" style="background:var(--primary);"></span>Principal</span><span><span class="legend-dot" style="background:var(--accent);"></span>Estimated Gains</span></div>
+          <div class="metric-row"><span class="metric-label">Invested Amount</span><span class="metric-val" id="lumpOutInvested">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Illustrative Gains</span><span class="metric-val" id="lumpOutGains">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Illustrative Future Value</span><span class="metric-val" id="lumpOutTotal" style="font-size:21px;">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- 3. STP -->
+      <div data-tool-panel="stp" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="stpCorpusNum">Initial Source Corpus (₹)</label><input type="number" id="stpCorpusNum" class="input-compact" value="600000" min="25000" step="10000"></div>
+            <input type="range" id="stpCorpusRange" class="calc-range" value="600000" min="25000" max="10000000" step="25000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="stpTransferNum">Monthly STP Transfer (₹)</label><input type="number" id="stpTransferNum" class="input-compact" value="25000" min="1000" step="1000"></div>
+            <input type="range" id="stpTransferRange" class="calc-range" value="25000" min="1000" max="500000" step="1000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="stpMonthsNum">Transfer Duration (Months)</label><input type="number" id="stpMonthsNum" class="input-compact" value="24" min="3" max="120"></div>
+            <input type="range" id="stpMonthsRange" class="calc-range" value="24" min="3" max="120">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="stpSrcRateNum">Source Liquid/Debt Return (% p.a.)</label><input type="number" id="stpSrcRateNum" class="input-compact" value="6.5" min="1" max="15" step="0.5"></div>
+            <input type="range" id="stpSrcRateRange" class="calc-range" value="6.5" min="1" max="15" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="stpTgtRateNum">Target Equity Return (% p.a.)</label><input type="number" id="stpTgtRateNum" class="input-compact" value="12" min="1" max="30" step="0.5"></div>
+            <input type="range" id="stpTgtRateRange" class="calc-range" value="12" min="1" max="30" step="0.5">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">STP Projection Summary</h3>
+          <div class="split-bar"><div class="split-bar-primary" id="stpBarPrimary"></div><div class="split-bar-gold" id="stpBarGold"></div></div>
+          <div class="split-legend"><span><span class="legend-dot" style="background:var(--primary);"></span>Source Balance</span><span><span class="legend-dot" style="background:var(--accent);"></span>Target Equity Value</span></div>
+          <div class="metric-row"><span class="metric-label">Total Transferred</span><span class="metric-val" id="stpOutTransferred">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Remaining in Source Fund</span><span class="metric-val" id="stpOutSource">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Target Fund Value</span><span class="metric-val" id="stpOutTarget">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Combined Projected Value</span><span class="metric-val" id="stpOutCombined" style="font-size:21px;">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- 4. SWP -->
+      <div data-tool-panel="swp" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="swpCorpusNum">Initial Corpus (₹)</label><input type="number" id="swpCorpusNum" class="input-compact" value="2500000" min="100000" step="50000"></div>
+            <input type="range" id="swpCorpusRange" class="calc-range" value="2500000" min="100000" max="50000000" step="50000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="swpWithdrawNum">Monthly Withdrawal (₹)</label><input type="number" id="swpWithdrawNum" class="input-compact" value="18000" min="1000" step="1000"></div>
+            <input type="range" id="swpWithdrawRange" class="calc-range" value="18000" min="1000" max="300000" step="1000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="swpYrsNum">Withdrawal Period (Years)</label><input type="number" id="swpYrsNum" class="input-compact" value="15" min="1" max="40"></div>
+            <input type="range" id="swpYrsRange" class="calc-range" value="15" min="1" max="40">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="swpRateNum">Illustrative Return (% p.a.)</label><input type="number" id="swpRateNum" class="input-compact" value="9" min="1" max="20" step="0.5"></div>
+            <input type="range" id="swpRateRange" class="calc-range" value="9" min="1" max="20" step="0.5">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">SWP Cash-Flow Projection</h3>
+          <div id="swpStatusNote" class="alert alert-success"></div>
+          <div class="metric-row"><span class="metric-label">Starting Corpus</span><span class="metric-val" id="swpOutInitial">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Total Cash Withdrawn</span><span class="metric-val" id="swpOutWithdrawn">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Projected Ending Balance</span><span class="metric-val" id="swpOutFinal" style="font-size:21px;">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- 5. Child Education -->
+      <div data-tool-panel="child-education" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="eduAgeNum">Child's Current Age (Years)</label><input type="number" id="eduAgeNum" class="input-compact" value="5" min="0" max="17"></div>
+            <input type="range" id="eduAgeRange" class="calc-range" value="5" min="0" max="17">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="eduGoalAgeNum">College Entry Age (Years)</label><input type="number" id="eduGoalAgeNum" class="input-compact" value="18" min="10" max="25"></div>
+            <input type="range" id="eduGoalAgeRange" class="calc-range" value="18" min="10" max="25">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="eduCostNum">Current Education Cost (₹)</label><input type="number" id="eduCostNum" class="input-compact" value="1500000" min="100000" step="50000"></div>
+            <input type="range" id="eduCostRange" class="calc-range" value="1500000" min="100000" max="20000000" step="50000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="eduInfNum">Education Inflation (% p.a.)</label><input type="number" id="eduInfNum" class="input-compact" value="8" min="2" max="15" step="0.5"></div>
+            <input type="range" id="eduInfRange" class="calc-range" value="8" min="2" max="15" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="eduRetNum">Expected Return (% p.a.)</label><input type="number" id="eduRetNum" class="input-compact" value="12" min="4" max="22" step="0.5"></div>
+            <input type="range" id="eduRetRange" class="calc-range" value="12" min="4" max="22" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="eduSavedNum">Existing Savings Earmarked (₹)</label><input type="number" id="eduSavedNum" class="input-compact" value="100000" min="0" step="25000"></div>
+            <input type="range" id="eduSavedRange" class="calc-range" value="100000" min="0" max="5000000" step="25000">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Education Funding Blueprint</h3>
+          <div class="metric-row"><span class="metric-label">Years Remaining</span><span class="metric-val" id="eduOutYears">0 yrs</span></div>
+          <div class="metric-row"><span class="metric-label">Inflation-Adjusted Cost</span><span class="metric-val" id="eduOutFuture">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Required Monthly SIP</span><span class="metric-val" id="eduOutSip" style="font-size:21px;">₹0/mo</span></div>
+          <div class="metric-row"><span class="metric-label">Or Equivalent Lumpsum Today</span><span class="metric-val" id="eduOutLump">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- 6. Retirement -->
+      <div data-tool-panel="retirement" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retAgeNowNum">Current Age</label><input type="number" id="retAgeNowNum" class="input-compact" value="32" min="20" max="60"></div>
+            <input type="range" id="retAgeNowRange" class="calc-range" value="32" min="20" max="60">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retAgeRetNum">Target Retirement Age</label><input type="number" id="retAgeRetNum" class="input-compact" value="60" min="40" max="75"></div>
+            <input type="range" id="retAgeRetRange" class="calc-range" value="60" min="40" max="75">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retLifeNum">Life Expectancy</label><input type="number" id="retLifeNum" class="input-compact" value="85" min="65" max="100"></div>
+            <input type="range" id="retLifeRange" class="calc-range" value="85" min="65" max="100">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retExpNum">Current Monthly Expenses (₹)</label><input type="number" id="retExpNum" class="input-compact" value="60000" min="10000" step="5000"></div>
+            <input type="range" id="retExpRange" class="calc-range" value="60000" min="10000" max="500000" step="5000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retInfNum">Inflation (% p.a.)</label><input type="number" id="retInfNum" class="input-compact" value="6" min="2" max="12" step="0.5"></div>
+            <input type="range" id="retInfRange" class="calc-range" value="6" min="2" max="12" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retPreRetNum">Pre-Retirement Return (% p.a.)</label><input type="number" id="retPreRetNum" class="input-compact" value="12" min="4" max="22" step="0.5"></div>
+            <input type="range" id="retPreRetRange" class="calc-range" value="12" min="4" max="22" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retPostRetNum">Post-Retirement Return (% p.a.)</label><input type="number" id="retPostRetNum" class="input-compact" value="8" min="4" max="15" step="0.5"></div>
+            <input type="range" id="retPostRetRange" class="calc-range" value="8" min="4" max="15" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="retSavedNum">Existing Retirement Corpus (₹)</label><input type="number" id="retSavedNum" class="input-compact" value="500000" min="0" step="50000"></div>
+            <input type="range" id="retSavedRange" class="calc-range" value="500000" min="0" max="20000000" step="50000">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Retirement Corpus Projection</h3>
+          <div class="metric-row"><span class="metric-label">Monthly Expense at Retirement</span><span class="metric-val" id="retOutMonthly">₹0/mo</span></div>
+          <div class="metric-row"><span class="metric-label">Target Retirement Corpus</span><span class="metric-val" id="retOutCorpus">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Future Value of Existing Savings</span><span class="metric-val" id="retOutExisting">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Monthly SIP Required</span><span class="metric-val" id="retOutSip" style="font-size:21px;">₹0/mo</span></div>
+        </div>
+      </div>
+
+      <!-- 7. Other Goal -->
+      <div data-tool-panel="other-goal" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <label for="ogNameInput">Goal Name</label>
+            <input type="text" id="ogNameInput" value="Home Downpayment" placeholder="e.g., Home Downpayment, Dream Vacation">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="ogCostNum">Target Cost Today (₹)</label><input type="number" id="ogCostNum" class="input-compact" value="2000000" min="50000" step="50000"></div>
+            <input type="range" id="ogCostRange" class="calc-range" value="2000000" min="50000" max="50000000" step="50000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="ogYrsNum">Years to Goal</label><input type="number" id="ogYrsNum" class="input-compact" value="7" min="1" max="35"></div>
+            <input type="range" id="ogYrsRange" class="calc-range" value="7" min="1" max="35">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="ogInfNum">Expected Inflation (% p.a.)</label><input type="number" id="ogInfNum" class="input-compact" value="6" min="0" max="15" step="0.5"></div>
+            <input type="range" id="ogInfRange" class="calc-range" value="6" min="0" max="15" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="ogRetNum">Expected Return (% p.a.)</label><input type="number" id="ogRetNum" class="input-compact" value="11" min="4" max="22" step="0.5"></div>
+            <input type="range" id="ogRetRange" class="calc-range" value="11" min="4" max="22" step="0.5">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="ogSavedNum">Existing Goal Savings (₹)</label><input type="number" id="ogSavedNum" class="input-compact" value="200000" min="0" step="25000"></div>
+            <input type="range" id="ogSavedRange" class="calc-range" value="200000" min="0" max="10000000" step="25000">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Goal Plan: <span id="ogOutLabel">Home Downpayment</span></h3>
+          <div class="metric-row"><span class="metric-label">Inflation-Adjusted Target</span><span class="metric-val" id="ogOutFuture">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Net Funding Gap</span><span class="metric-val" id="ogOutShortfall">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Monthly SIP Required</span><span class="metric-val" id="ogOutSip" style="font-size:21px;">₹0/mo</span></div>
+        </div>
+      </div>
+
+      <!-- 8. Home Loan -->
+      <div data-tool-panel="home-loan" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="hlAmtNum">Home Loan Amount (₹)</label><input type="number" id="hlAmtNum" class="input-compact" value="5000000" min="100000" step="100000"></div>
+            <input type="range" id="hlAmtRange" class="calc-range" value="5000000" min="100000" max="50000000" step="100000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="hlRateNum">Interest Rate (% p.a.)</label><input type="number" id="hlRateNum" class="input-compact" value="8.5" min="5" max="18" step="0.1"></div>
+            <input type="range" id="hlRateRange" class="calc-range" value="8.5" min="5" max="18" step="0.1">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="hlYrsNum">Loan Tenure (Years)</label><input type="number" id="hlYrsNum" class="input-compact" value="20" min="1" max="30"></div>
+            <input type="range" id="hlYrsRange" class="calc-range" value="20" min="1" max="30">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Home Loan EMI Summary</h3>
+          <div class="split-bar"><div class="split-bar-primary" id="hlBarPrimary"></div><div class="split-bar-gold" id="hlBarGold"></div></div>
+          <div class="split-legend"><span><span class="legend-dot" style="background:var(--primary);"></span>Principal</span><span><span class="legend-dot" style="background:var(--accent);"></span>Total Interest</span></div>
+          <div class="metric-row"><span class="metric-label">Monthly EMI</span><span class="metric-val" id="hlOutEmi" style="font-size:21px;">₹0/mo</span></div>
+          <div class="metric-row"><span class="metric-label">Principal Amount</span><span class="metric-val" id="hlOutPrincipal">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Total Interest Payable</span><span class="metric-val" id="hlOutInterest">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Total Payment</span><span class="metric-val" id="hlOutTotal">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- 9. Car Loan -->
+      <div data-tool-panel="car-loan" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <div class="input-inline-row"><label for="clAmtNum">Car Loan Amount (₹)</label><input type="number" id="clAmtNum" class="input-compact" value="1000000" min="100000" step="25000"></div>
+            <input type="range" id="clAmtRange" class="calc-range" value="1000000" min="100000" max="10000000" step="25000">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="clRateNum">Interest Rate (% p.a.)</label><input type="number" id="clRateNum" class="input-compact" value="9.25" min="6" max="20" step="0.25"></div>
+            <input type="range" id="clRateRange" class="calc-range" value="9.25" min="6" max="20" step="0.25">
+          </div>
+          <div class="form-group">
+            <div class="input-inline-row"><label for="clYrsNum">Tenure (Years)</label><input type="number" id="clYrsNum" class="input-compact" value="5" min="1" max="10"></div>
+            <input type="range" id="clYrsRange" class="calc-range" value="5" min="1" max="10">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Car Loan EMI Summary</h3>
+          <div class="split-bar"><div class="split-bar-primary" id="clBarPrimary"></div><div class="split-bar-gold" id="clBarGold"></div></div>
+          <div class="split-legend"><span><span class="legend-dot" style="background:var(--primary);"></span>Principal</span><span><span class="legend-dot" style="background:var(--accent);"></span>Total Interest</span></div>
+          <div class="metric-row"><span class="metric-label">Monthly EMI</span><span class="metric-val" id="clOutEmi" style="font-size:21px;">₹0/mo</span></div>
+          <div class="metric-row"><span class="metric-label">Principal Amount</span><span class="metric-val" id="clOutPrincipal">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Total Interest Payable</span><span class="metric-val" id="clOutInterest">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Total Payment</span><span class="metric-val" id="clOutTotal">₹0</span></div>
+        </div>
+      </div>
+
+      <!-- 10. Tax Calculator -->
+      <div data-tool-panel="tax" class="two-col hidden">
+        <div class="card">
+          <div class="form-group">
+            <label for="taxIncomeNum">Annual Gross Income (₹)</label>
+            <input type="number" id="taxIncomeNum" value="1500000" min="0" step="25000">
+          </div>
+          <div class="form-group">
+            <label for="taxAgeSelect">Age Category</label>
+            <select id="taxAgeSelect">
+              <option value="below60">Below 60 Years</option>
+              <option value="senior60">Senior Citizen (60 – 80 Years)</option>
+              <option value="super80">Super Senior Citizen (80+ Years)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tax80CNum">Section 80C Deductions (ELSS / PPF / LIC — Max ₹1,50,000)</label>
+            <input type="number" id="tax80CNum" value="150000" min="0" max="150000" step="10000">
+          </div>
+          <div class="form-group">
+            <label for="tax80DNum">Section 80D Health Insurance (₹)</label>
+            <input type="number" id="tax80DNum" value="25000" min="0" max="100000" step="5000">
+          </div>
+          <div class="form-group">
+            <label for="taxNpsNum">Section 80CCD(1B) NPS (Max ₹50,000)</label>
+            <input type="number" id="taxNpsNum" value="0" min="0" max="50000" step="5000">
+          </div>
+          <div class="form-group">
+            <label for="taxHraNum">HRA / Home Loan Interest Sec 24(b) / Other Exemptions (₹)</label>
+            <input type="number" id="taxHraNum" value="0" min="0" step="10000">
+          </div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <h3 style="margin-bottom:14px;">Regime Comparison (FY 2025-26 / 2026-27)</h3>
+          <div id="taxRecBanner" class="alert alert-success"></div>
+          <div class="metric-row"><span class="metric-label">New Regime Taxable Income (after ₹75k Std Ded.)</span><span class="metric-val" id="taxNewTaxable">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">New Regime Total Tax (incl. 4% Cess)</span><span class="metric-val" id="taxNewTotal" style="font-size:18px;">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Old Regime Deductions (incl. ₹50k Std Ded.)</span><span class="metric-val" id="taxOldDed">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Old Regime Taxable Income</span><span class="metric-val" id="taxOldTaxable">₹0</span></div>
+          <div class="metric-row"><span class="metric-label">Old Regime Total Tax (incl. 4% Cess)</span><span class="metric-val" id="taxOldTotal" style="font-size:18px;">₹0</span></div>
+          <p style="margin-top:14px; font-size:12.5px; color:var(--text-3);">
+            Note: Illustrative tax comparison including standard deduction, Section 87A rebate rules, and 4% Health &amp; Education Cess. Consult a qualified tax practitioner for personalized tax filing.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -77,6 +392,8 @@
     </div>
   </section>
 
+  <div id="site-footer"></div>
   <script type="module" src="main.js"></script>
+  <script type="module" src="src/calculators.js"></script>
 </body>
 </html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#0C2039"/>
+  <rect x="0" y="390" width="800" height="60" fill="#C69D46" opacity="0.22"/>
+  <rect x="520" y="110" width="210" height="220" rx="16" fill="#143257" stroke="#C69D46" stroke-width="2"/>
+  <text x="550" y="172" fill="#C69D46" font-family="Arial, sans-serif" font-size="16" font-weight="700">SECTION 80C</text>
+  <text x="550" y="218" fill="#FFFFFF" font-family="Georgia, serif" font-size="30" font-weight="700">3-Year</text>
+  <text x="550" y="256" fill="#FFFFFF" font-family="Georgia, serif" font-size="30" font-weight="700">Lock-In</text>
+  <text x="550" y="298" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="15">ELSS Tax-Saving</text>
+  <text x="64" y="112" fill="#C69D46" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">TAX &amp; GOAL PLANNING</text>
+  <text x="64" y="172" fill="#FFFFFF" font-family="Georgia, serif" font-size="38" font-weight="700">ELSS &amp; Long-Term</text>
+  <text x="64" y="220" fill="#FFFFFF" font-family="Georgia, serif" font-size="38" font-weight="700">Tax Efficiency</text>
+  <text x="64" y="340" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="18">Comparing Regimes, Lock-In Rules &amp; SIP Installments</text>
+</svg>

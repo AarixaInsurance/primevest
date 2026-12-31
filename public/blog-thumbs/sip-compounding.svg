@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C2039"/>
+      <stop offset="100%" stop-color="#193A63"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <circle cx="670" cy="90" r="140" fill="#C69D46" opacity="0.14"/>
+  <circle cx="140" cy="390" r="110" fill="#C69D46" opacity="0.10"/>
+  <path d="M90 320 L210 265 L330 285 L460 190 L580 155 L700 95" fill="none" stroke="#C69D46" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="460" cy="190" r="7" fill="#FFFFFF"/>
+  <circle cx="580" cy="155" r="7" fill="#FFFFFF"/>
+  <circle cx="700" cy="95" r="9" fill="#C69D46"/>
+  <text x="64" y="96" fill="#C69D46" font-family="Georgia, serif" font-size="20" font-weight="700" letter-spacing="2">PRIMEVEST INSIGHTS</text>
+  <text x="64" y="148" fill="#FFFFFF" font-family="Georgia, serif" font-size="38" font-weight="700">Power of Systematic</text>
+  <text x="64" y="196" fill="#FFFFFF" font-family="Georgia, serif" font-size="38" font-weight="700">SIP Compounding</text>
+  <text x="64" y="388" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="18">Rupee Cost Averaging &amp; Disciplined Wealth Building</text>
+</svg>

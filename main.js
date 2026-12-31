@@ -1,15 +1,7 @@
-// Primevest — Interactive Scripts
+import { initLayout } from './src/layout.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile navigation toggle (sidebar or top navbar)
-  const menuBtn = document.getElementById('menuToggle');
-  const sidebar = document.getElementById('sidebarNav');
-  const navLinks = document.getElementById('navLinks');
-  if (menuBtn && sidebar) {
-    menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
-  } else if (menuBtn && navLinks) {
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-  }
+  initLayout();
 
   // Hero Live SIP Slider Widget
   const heroSip = document.getElementById('heroSipAmt');
@@ -38,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Category Explorer Tabs
-  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
   const tabPanels = document.querySelectorAll('.tab-panel');
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -57,31 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm && formStatus) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      formStatus.textContent = 'Thank you. Your distribution & onboarding inquiry has been recorded. Our team will reach out shortly.';
+      formStatus.textContent = 'Thank you. Your inquiry has been recorded. Our team will reach out shortly.';
       formStatus.style.color = '#0F3D3E';
       contactForm.reset();
     });
-  }
-
-  // SIP Calculator (calculator.html)
-  const sipForm = document.getElementById('sipCalcForm');
-  if (sipForm) {
-    const updateSip = () => {
-      const monthly = parseFloat(document.getElementById('sipAmount').value) || 0;
-      const years = parseFloat(document.getElementById('sipYears').value) || 1;
-      const rate = parseFloat(document.getElementById('sipRate').value) || 0;
-      const months = years * 12;
-      const r = rate / 12 / 100;
-      const invested = monthly * months;
-      const future = r > 0 ? monthly * ((Math.pow(1 + r, months) - 1) / r) * (1 + r) : invested;
-      const gains = Math.max(0, future - invested);
-
-      document.getElementById('resInvested').textContent = '₹' + Math.round(invested).toLocaleString('en-IN');
-      document.getElementById('resGains').textContent = '₹' + Math.round(gains).toLocaleString('en-IN');
-      document.getElementById('resTotal').textContent = '₹' + Math.round(future).toLocaleString('en-IN');
-    };
-    sipForm.addEventListener('input', updateSip);
-    updateSip();
   }
 
   // Risk Profiling Questionnaire (risk-profiling.html)

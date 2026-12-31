@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fund Research &amp; Performance | Primevest</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow"><i class="bi bi-graph-up-arrow"></i> Research &amp; Market Insights</div>
+      <h1>Fund Research &amp; Scheme Performance</h1>
+      <p style="color:var(--text-2); max-width:740px;">
+        Explore SEBI-categorized mutual fund performance snapshots, compare 1Y/3Y/5Y historical CAGR illustrations, review riskometer levels, and read market commentary.
+      </p>
+    </div>
+  </section>
+
+  <!-- Fund Performance Explorer -->
+  <section class="section" id="performance">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+        <div>
+          <div class="eyebrow">Fund Performance Explorer</div>
+          <h2 style="font-size:clamp(24px, 2.5vw, 32px);">Illustrative Category &amp; Scheme Snapshot</h2>
+        </div>
+        <a href="sid.html" class="btn-outline" style="font-size:13px; padding:8px 14px;"><i class="bi bi-journal-bookmark"></i> Official AMFI &amp; SID Portals</a>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="card" style="padding:18px; margin-bottom:20px; box-shadow:none;">
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+          <div class="tabs-bar" style="margin-bottom:0;" id="fundCategoryTabs">
+            <button type="button" class="tab-btn active" data-cat="All">All</button>
+            <button type="button" class="tab-btn" data-cat="Equity">Equity</button>
+            <button type="button" class="tab-btn" data-cat="Hybrid">Hybrid</button>
+            <button type="button" class="tab-btn" data-cat="Debt">Debt &amp; Liquid</button>
+            <button type="button" class="tab-btn" data-cat="ELSS">ELSS</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; flex:1; justify-content:flex-end; min-width:260px;">
+            <select id="fundAmcFilter" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); font-size:13.5px;">
+              <option value="All">All AMCs</option>
+            </select>
+            <input type="search" id="fundSearchInput" placeholder="Search scheme or sub-category..." style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); font-size:13.5px; min-width:220px;">
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Scheme Name</th>
+              <th>Category</th>
+              <th>Riskometer</th>
+              <th><button type="button" class="sort-btn" data-sort="ret1y" style="background:none; border:none; font:inherit; font-weight:700; color:var(--primary); cursor:pointer;">1Y CAGR <i class="bi bi-arrow-down-up"></i></button></th>
+              <th><button type="button" class="sort-btn" data-sort="ret3y" style="background:none; border:none; font:inherit; font-weight:700; color:var(--primary); cursor:pointer;">3Y CAGR <i class="bi bi-arrow-down-up"></i></button></th>
+              <th><button type="button" class="sort-btn" data-sort="ret5y" style="background:none; border:none; font:inherit; font-weight:700; color:var(--primary); cursor:pointer;">5Y CAGR <i class="bi bi-arrow-down-up"></i></button></th>
+              <th>Illustrative Tool</th>
+            </tr>
+          </thead>
+          <tbody id="fundTableBody"></tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px; font-size:12.5px; color:var(--text-3);">
+        Disclaimer: Historical figures shown above are illustrative reference benchmarks for educational comparison only. Past performance may or may not be sustained in future. Please verify live NAVs and Scheme Information Documents (SID/KIM) on <a href="https://www.amfiindia.com/" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline;">AMFI India</a> before investing.
+      </p>
+    </div>
+  </section>
+
+  <!-- Market News & Research Briefs -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="eyebrow">Market News &amp; Commentary</div>
+      <h2 style="font-size:clamp(24px, 2.5vw, 32px); margin-bottom:24px;">Current Research Perspectives</h2>
+      <div class="grid-3">
+        <article class="card-flat">
+          <span class="pill pill-gold" style="margin-bottom:12px;">Equity &amp; Valuations</span>
+          <h3 style="font-size:19px; margin-bottom:10px;">Staggered Allocation in Mid &amp; Small Caps</h3>
+          <p style="font-size:14px; color:var(--text-2); margin-bottom:14px;">
+            After sharp multi-year rallies, staggered deployment via SIPs and STPs helps manage entry-point volatility across broader market segments.
+          </p>
+          <a href="calculator.html?tool=stp" style="font-size:13px; font-weight:700; color:var(--accent);">Model an STP Strategy &rarr;</a>
+        </article>
+
+        <article class="card-flat">
+          <span class="pill pill-gold" style="margin-bottom:12px;">Fixed Income</span>
+          <h3 style="font-size:19px; margin-bottom:10px;">Role of Short Duration &amp; Liquid Funds</h3>
+          <p style="font-size:14px; color:var(--text-2); margin-bottom:14px;">
+            Maintaining 6–12 months of family emergency reserves in high-liquidity debt categories protects long-term equity SIPs from premature withdrawals.
+          </p>
+          <a href="fund-service.html" style="font-size:13px; font-weight:700; color:var(--accent);">Explore Debt Categories &rarr;</a>
+        </article>
+
+        <article class="card-flat">
+          <span class="pill pill-gold" style="margin-bottom:12px;">Investor Behavior</span>
+          <h3 style="font-size:19px; margin-bottom:10px;">Staying Invested Across Cycles</h3>
+          <p style="font-size:14px; color:var(--text-2); margin-bottom:14px;">
+            Missing even a handful of high-recovery market sessions can reduce long-term compounding; goal-linked SIP horizons keep decisions objective.
+          </p>
+          <a href="blog.html" style="font-size:13px; font-weight:700; color:var(--accent);">Read Full Insights on Blog &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="regulatory">
+    <div class="container">
+      <div class="reg-box">
+        <div class="reg-header">
+          <i class="bi bi-shield-exclamation"></i>
+          <div><h3>Statutory Risk Factors</h3><div class="reg-meta">ARN-71784 | AMFI Registered Mutual Fund Distributor</div></div>
+        </div>
+        <div class="reg-body">
+          <p>Mutual Fund investments are subject to market risks, read all scheme related documents carefully. Mutual Fund Schemes do not assure or guarantee any returns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script type="module" src="main.js"></script>
+  <script type="module" src="src/fund-research.js"></script>
+</body>
+</html>

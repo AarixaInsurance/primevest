@@ -9,22 +9,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <img src="/logo.png" alt="Primevest" style="height:44px; width:auto; border-radius:6px; display:block;">
-      </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="calculator.html">SIP Calculator</a></li>
-        <li><a href="risk-profiling.html">Risk Profile</a></li>
-        <li><a href="commission-disclosures.html">Disclosures</a></li>
-        <li><a href="grievance.html" class="active">Grievance</a></li>
-      </ul>
-      <a href="index.html#contact" class="nav-cta">Contact Desk</a>
-      <button class="menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="bi bi-list"></i></button>
-    </div>
-  </nav>
+  <div id="site-navbar"></div>
 
   <section class="page-hero">
     <div class="container">
@@ -36,20 +21,23 @@
 
   <section class="section">
     <div class="container">
-      <table class="data-table">
-        <thead>
-          <tr><th>Escalation Level</th><th>Authority / Desk</th><th>Contact / Portal</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Level 1</td><td>Distributor Grievance Officer (Pushpendra Kr Verma)</td><td>pkverma303@gmail.com | +91 99115 52794</td></tr>
-          <tr><td>Level 2</td><td>Respective Asset Management Company (AMC)</td><td>Investor Relations Desk of the respective AMC</td></tr>
-          <tr><td>Level 3</td><td>SEBI SCORES 2.0 Portal</td><td><a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">https://scores.sebi.gov.in/</a></td></tr>
-          <tr><td>Level 4</td><td>SMART ODR (Online Dispute Resolution)</td><td><a href="https://smartodr.in/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">https://smartodr.in/</a></td></tr>
-        </tbody>
-      </table>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Escalation Level</th><th>Authority / Desk</th><th>Contact / Portal</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Level 1</td><td>Distributor Grievance Officer (Pushpendra Kr Verma)</td><td>pkverma303@gmail.com | +91 99115 52794</td></tr>
+            <tr><td>Level 2</td><td>Respective Asset Management Company (AMC)</td><td>Investor Relations Desk of the respective AMC</td></tr>
+            <tr><td>Level 3</td><td>SEBI SCORES 2.0 Portal</td><td><a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">https://scores.sebi.gov.in/</a></td></tr>
+            <tr><td>Level 4</td><td>SMART ODR (Online Dispute Resolution)</td><td><a href="https://smartodr.in/" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600;">https://smartodr.in/</a></td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
+  <div id="site-footer"></div>
   <script type="module" src="main.js"></script>
 </body>
 </html>
