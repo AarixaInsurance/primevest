@@ -4,8 +4,8 @@ import { PORTAL_URLS } from './portal-config.js';
 
 const partnerHref = PORTAL_URLS.partner;
 const partnerAttrs = 'target="_blank" rel="noopener noreferrer"';
-const clientHref = PORTAL_URLS.client || '#client-portal';
-const clientAttrs = PORTAL_URLS.client ? 'target="_blank" rel="noopener noreferrer"' : 'data-client-pending="true"';
+const clientHref = PORTAL_URLS.client;
+const clientAttrs = 'target="_blank" rel="noopener noreferrer"';
 
 const NAV_HTML = `
   <nav class="navbar" aria-label="Primary Navigation">
@@ -267,24 +267,6 @@ export function initLayout() {
   });
 
   document.addEventListener('click', (e) => {
-    const pendingClientLink = e.target.closest('[data-client-pending="true"]');
-    if (pendingClientLink) {
-      e.preventDefault();
-      let toast = document.getElementById('clientPortalToast');
-      if (!toast) {
-        toast = document.createElement('div');
-        toast.id = 'clientPortalToast';
-        toast.className = 'alert alert-info';
-        toast.style.cssText = 'position:fixed; bottom:20px; right:20px; z-index:400; max-width:340px; box-shadow:var(--shadow); margin:0;';
-        toast.innerHTML = '<strong>Client Login:</strong> Client portal link will be available shortly. For folio support, call <strong>+91 99115 52794</strong>.';
-        document.body.appendChild(toast);
-      }
-      toast.classList.remove('hidden');
-      clearTimeout(toast._timer);
-      toast._timer = setTimeout(() => toast.classList.add('hidden'), 4500);
-      return;
-    }
-
     if (!e.target.closest('.navbar')) {
       document.querySelectorAll('.has-dropdown.open, .has-submenu.open').forEach((el) => {
         el.classList.remove('open');
